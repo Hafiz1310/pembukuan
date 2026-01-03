@@ -1,0 +1,229 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Input Transaksi - Cristal Optikal</title>
+    <link href="https://cdn.jsdelivr.net/npm/bootstrap@5.3.0/dist/css/bootstrap.min.css" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/bootstrap-icons@1.11.0/font/bootstrap-icons.css">
+    <style>
+        body { background-color: #f8f9fa; font-family: 'Segoe UI', sans-serif; }
+    /* Mengatur wadah logo agar tetap kotak rapi */
+    .logo-wrapper {
+        width: 45px;
+        height: 45px;
+        background: white;
+        border-radius: 8px; /* Sudut halus modern */
+        display: flex;
+        align-items: center;
+        justify-content: center;
+        padding: 5px;
+        flex-shrink: 0; /* Mencegah logo gepeng saat teks panjang */
+        box-shadow: 0 4px 6px rgba(0,0,0,0.1);
+    }
+
+    .logo-wrapper img {
+        max-width: 100%;
+        max-height: 100%;
+        object-fit: contain;
+    }
+
+    /* Mengatur teks brand */
+    .brand-text h6 {
+        font-size: 0.85rem;
+    }
+
+    /* Garis pemisah tipis di menu */
+    .nav-divider {
+        height: 1px;
+        background: rgba(255,255,255,0.1);
+        margin: 15px 10px;
+    }
+
+    /* Penyesuaian Sidebar */
+    .sidebar {
+        background: #1e3a8a;
+        min-height: 100vh;
+        padding-top: 20px;
+        position: fixed;
+        width: inherit;
+    }
+        .nav-link { color: rgba(255,255,255,0.7); border-radius: 8px; margin-bottom: 5px; transition: 0.3s; }
+        .nav-link:hover { color: white; background: rgba(255,255,255,0.1); }
+        .nav-link.active { background: #3b82f6; color: white; box-shadow: 0 4px 10px rgba(0,0,0,0.2); }
+        .card { border: none; border-radius: 15px; box-shadow: 0 5px 20px rgba(0,0,0,0.05); }
+        .form-label { font-weight: 600; font-size: 0.85rem; color: #4b5563; }
+        /* Responsif untuk layar HP */
+    @media (max-width: 768px) {
+        .sidebar {
+            position: relative;
+            width: 100%;
+            min-height: auto;
+        }
+        .main-content {
+            margin-left: 0;
+            width: 100%;
+        }
+    }
+    </style>
+</head>
+
+<body>
+
+<div class="col-md-2 p-0 d-none d-md-block">
+    <div class="sidebar">
+        <div class="sidebar-brand d-flex align-items-center px-3 mb-4">
+            <div class="logo-wrapper">
+                <img src="header.jpeg" alt="Logo">
+            </div>
+            
+            <div class="brand-text ms-3">
+                <h6 class="fw-bold text-white mb-0" style="letter-spacing: 0.5px; line-height: 1.2;">
+                    CRISTAL <br> OPTIKAL
+                </h6>
+                <small class="text-white-50" style="font-size: 0.6rem;">Management System</small>
+            </div>
+        </div>
+
+        <nav class="nav flex-column px-2">
+            <a class="nav-link active" href="depan.html"><i class="bi bi-plus-circle me-2"></i> Input Baru</a>
+            <a class="nav-link" href="data.html"><i class="bi bi-table me-2"></i> Riwayat Data</a>
+            <div class="nav-divider"></div>
+        </nav>
+    </div>
+</div>
+        <div class="col-md-10 offset-md-2 p-4">
+            <div class="d-flex justify-content-between align-items-center mb-4">
+                <h3 class="fw-bold">Form Penjualan</h3>
+                <span class="badge bg-primary px-3 py-2">Status: Online</span>
+            </div>
+
+            <div class="card p-4">
+                <form id="optikForm">
+                    <div class="row g-3 mb-4">
+                        <div class="col-md-2">
+                            <label class="form-label">Nomor Nota</label>
+                            <input type="number" id="noNota" class="form-control fw-bold bg-light" readonly>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">Tanggal Transaksi</label>
+                            <input type="date" id="tanggal" class="form-control" required>
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">Nama Pelanggan</label>
+                            <input type="text" id="nama" class="form-control" placeholder="Nama Lengkap" required>
+                        </div>
+                        <div class="col-md-3">
+                            <label class="form-label">No. ID / NIP (Opsional)</label>
+                            <input type="text" id="nip" class="form-control" placeholder="Masukkan NIP jika ada">
+                        </div>
+                        <div class="col-md-4">
+                            <label class="form-label">No. HP</label>
+                            <input type="tel" id="hp" class="form-control" placeholder="08xxxxxxxxxx">
+                        </div>
+                        <div class="col-md-8">
+                            <label class="form-label">Alamat Lengkap</label>
+                            <input type="text" id="alamat" class="form-control" placeholder="Jl. Contoh No. 123, Kota...">
+                        </div>
+                    </div>
+
+                    <div class="row g-3 mb-4 border-top pt-4">
+                        <div class="col-12 mb-2"><h6 class="fw-bold text-primary text-uppercase">Ukuran Lensa</h6></div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <label class="form-label text-primary">MATA KANAN (OD)</label>
+                                <div class="row g-2">
+                                    <div class="col-8"><input type="text" id="od_id" class="form-control" placeholder="Ukuran Mata"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-md-6">
+                            <div class="p-3 border rounded bg-light">
+                                <label class="form-label text-primary">MATA KIRI (OS)</label>
+                                <div class="row g-2">
+                                    <div class="col-8"><input type="text" id="os_id" class="form-control" placeholder="Ukuran Mata"></div>
+                                </div>
+                            </div>
+                        </div>
+                        <div class="col-4"><div class="input-group"><span class="input-group-text">ADD</span><input type="text" id="add" class="form-control" placeholder="+"></div></div>
+                    </div>
+
+                    <div class="row g-3 mb-4 border-top pt-4">
+                        <div class="col-md-3"><label class="form-label">Frame</label><input type="text" id="frame" class="form-control" placeholder="Merk Frame"></div>
+                        <div class="col-md-3"><label class="form-label">Lensa</label><input type="text" id="lensa" class="form-control" placeholder="Jenis Lensa"></div>
+                        <div class="col-md-3"><label class="form-label">Lainnya</label><input type="text" id="lainnya" class="form-control" placeholder="Aksesoris"></div>
+                        <div class="col-md-3">
+                            <label class="form-label">Metode Pembayaran</label>
+                            <select id="caraBayar" class="form-select" required>
+                                <option value="Cash">1. Cash</option>
+                                <option value="Credit">2. Credit</option>
+                                <option value="Koperasi">3. Koperasi</option>
+                            </select>
+                        </div>
+                    </div>
+
+                    <div class="d-flex justify-content-between align-items-center border-top pt-4 bg-white p-2">
+                        <div style="width: 300px;">
+                            <label class="form-label fw-bold">Total Harga (IDR)</label>
+                            <div class="input-group">
+                                <span class="input-group-text bg-success text-white">Rp</span>
+                                <input type="number" id="harga" class="form-control form-control-lg fw-bold text-success" required>
+                            </div>
+                        </div>
+                        <button type="submit" class="btn btn-primary btn-lg px-5 shadow"><i class="bi bi-save me-2"></i>Simpan Transaksi</button>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+</div>
+
+<script>
+
+     // CEK STATUS LOGIN
+    // Jika status TIDAK SAMA DENGAN 'aktif', maka lempar ke login.html
+    if (localStorage.getItem('optik_login_status') !== 'aktif') {
+        window.location.replace("index.html");
+    }
+
+    // Fungsi Logout (Tambahkan ini agar bisa keluar)
+    function logout() {
+        localStorage.removeItem('optik_login_status');
+        window.location.replace("depan.html");
+    }
+
+
+
+    let nextNota = parseInt(localStorage.getItem('last_nota_val')) || 1;
+    document.getElementById('noNota').value = nextNota;
+    document.getElementById('tanggal').valueAsDate = new Date();
+
+    document.getElementById('optikForm').addEventListener('submit', function(e) {
+        e.preventDefault();
+        let db = JSON.parse(localStorage.getItem('optik_db')) || [];
+        
+        const data = {
+            nota: nextNota,
+            tanggal: document.getElementById('tanggal').value,
+            nama: document.getElementById('nama').value,
+            nip: document.getElementById('nip').value || '-',
+            hp: document.getElementById('hp').value,
+            alamat: document.getElementById('alamat').value,
+            od: document.getElementById('od_id').value + " (ADD: " + (document.getElementById('add').value || '0') + ")",
+            os: document.getElementById('os_id').value + " (ADD: " + (document.getElementById('add').value || '0') + ")",
+            frame: document.getElementById('frame').value,
+            lensa: document.getElementById('lensa').value,
+            harga: document.getElementById('harga').value,
+            bayar: document.getElementById('caraBayar').value
+        };
+
+        db.push(data);
+        localStorage.setItem('optik_db', JSON.stringify(db));
+        localStorage.setItem('last_nota_val', nextNota + 1);
+        
+        alert('Transaksi #' + nextNota + ' Berhasil Disimpan!');
+        window.location.href = 'data.html';
+    });
+</script>
+</body>
+</html>
